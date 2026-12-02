@@ -534,6 +534,54 @@ h2,.meta dt,.states th,.states td[data-h]::before,.tile b,.ba span,.shots figcap
 /* captions inside figures */
 .fig figcaption,.hscroll-track figcaption,.gallery3 figcaption,.gallery2 figcaption,.wideshot figcaption,.video figcaption,.strip.wrist figcaption{margin-top:var(--s-cap)}
 
+/* ===== a deep dive inside the story, the buyer's path, a before/after pair =====
+   Three blocks. Their sizes come from the type scale and their gaps from the spacing scale above. */
+
+/* a deep dive, mentioned where the story reaches it: one row as wide as the text.
+   The back link of the deep dive returns here, and the row lands a third of the way down the window,
+   so the paragraph it belongs to is on screen too. */
+.dive{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;max-width:var(--measure);padding:12px 18px 12px 12px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;transition:background .2s ease;scroll-margin-top:34vh}
+.dive:hover{background:var(--soft-2)}
+.dive:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dive .k{padding:5px 11px;border-radius:999px;background:var(--card);color:var(--accent);font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;white-space:nowrap}
+.dive b{font-size:var(--fs-body);font-weight:600;line-height:1.3;text-wrap:balance}
+.dive i{width:16px;height:16px;background:var(--accent);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transform:rotate(-45deg);transition:transform .5s var(--ease)}
+.dive:hover i{transform:rotate(0deg)}
+@media (max-width:600px){
+  .dive{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:12px 16px 14px 12px}
+  .dive .k{justify-self:start}
+  .dive b{grid-area:2 / 1;padding-left:4px}
+  .dive i{grid-area:1 / 2 / 3 / 3}
+}
+
+/* the buyer's path: an ordered list on the four-column grid.
+   Column one says where the buyer is, what they ask there and which stage of the persona's journey map
+   that question comes from; columns two to four hold the decision, and the screen keeps the full width
+   under both. The three parts stack at 920px and below: a narrower column leaves the note three words a line. */
+.path{list-style:none;margin-left:0;padding:0;max-width:none}
+.path > li{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);max-width:none;margin:0;padding:0}
+.path > li + li{margin-top:var(--s-sub)}
+.path > li::before{display:none}
+.path .at{grid-column:1;position:relative;min-height:28px;padding-left:40px}
+.path .at .n{position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft-2);color:var(--accent);font-size:var(--fs-small);font-weight:700;line-height:1}
+.path .at .where{display:block;font-size:var(--fs-small);font-weight:700;letter-spacing:.12em;line-height:28px;text-transform:uppercase;color:var(--muted)}
+.path .at .q{display:block;font-size:var(--fs-body);line-height:1.35;color:var(--text);text-wrap:balance}
+.path .dec .ln.from b{display:block;text-wrap:balance}
+.path > li > .dec{grid-column:2 / -1;margin-top:0}
+.path > li > .fig{grid-column:1 / -1;margin-top:var(--s-block)}
+@media (max-width:920px){
+  .path > li{display:block}
+  .path > li > .dec{margin-top:var(--s-head)}
+}
+
+/* two wide screens side by side: a label above each, a caption under each */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s-block);max-width:none}
+.pair figure{margin:0}
+.pair span{display:block;margin-bottom:var(--s-cap);font-size:var(--fs-small);font-weight:700;letter-spacing:.12em;line-height:1.45;text-transform:uppercase;color:var(--muted)}
+.pair img{display:block;width:100%;height:auto;border-radius:12px;background:var(--card)}
+.pair figcaption{margin-top:var(--s-cap);font-size:var(--fs-small);line-height:1.4;color:var(--muted)}
+@media (max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+
 /* ===== v41: display type =====
    Instrument Sans in its condensed bold cut for the lines that are read first: page titles, card titles and the big numbers.
    Noto Sans stays for labels, running text and everything inside charts and product pictures. */
@@ -545,3 +593,77 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:700;font-size:clamp(4
 .dcard b{font-family:var(--display);font-stretch:90%;font-weight:700;font-size:clamp(20px,2.3vw,24px);line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
 .deep.three .dcard b{font-size:20px}
 p,li,.sub,.dcard .d{text-wrap:pretty}
+
+/* The user flow as a board. It is drawn in the look of the research boards above it, not in the look of the
+   site: the colours of the journey map's stages, its yellow sticky notes with their shadow, Inter. Like those
+   pictures it stays light in the dark theme. Stage names and colours are the ones on the journey map; each note
+   is a screen of the flow and what the user does there. The figure itself is a .wideshot.
+   The outer line is the one around the research pictures: #FFE8A3, about half a pixel wide. It is a stroke in
+   the background with half of its width outside the box, so it stays that thin on every screen; the transparent
+   border keeps the size of the box.
+   Three layouts: a lattice two notes wide, then four notes wide from 700px, then one line from 1100px. */
+.flowboard .board{--p:1em;--G:.7em;--g:calc(2 * var(--p) + var(--G) + 4px);--line:#1E1E1E;
+  color-scheme:light;padding:1.3em;border:1px solid transparent;border-radius:12px;
+  background:#FFFCF1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' stroke='%23FFE8A3' stroke-width='.92'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat border-box;
+  font-family:Inter,"SF Pro Text",-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:12px;line-height:1.35;color:rgba(0,0,0,.8);text-align:left}
+.flowboard ol,.flowboard li{list-style:none;margin:0;padding:0;max-width:none;font-size:inherit;line-height:inherit;color:inherit;text-wrap:wrap}
+.flowboard li::before{content:none}
+.flowboard .fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em var(--G);max-width:25.5em;margin-inline:auto}
+.flowboard .st{--c:#15A997;--t:#A0CFC9;position:relative;display:flex;flex-direction:column;grid-column:1 / -1;
+  border:2px solid var(--t);border-radius:6px}
+.flowboard .st.s2{--c:#0D99FF;--t:#BDE3FF}
+.flowboard .st.s3{--c:#9747FF;--t:#E4CCFF;grid-column:1}
+.flowboard .st.s4{--c:#F24822;--t:#FFC7C2;grid-column:2}
+.flowboard .st.s5{--c:#5832F3;--t:#BAB3D5;grid-column:1}
+.flowboard .st-name{display:flex;align-items:center;justify-content:center;min-height:2.9em;margin:-2px -2px 0;padding:.3em .7em;
+  border-radius:6px;background:var(--c);color:#fff;font-weight:600;line-height:1.2;text-align:center;text-wrap:balance}
+.flowboard .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);padding:var(--p)}
+.flowboard .s3 .notes,.flowboard .s4 .notes,.flowboard .s5 .notes{grid-template-columns:minmax(0,1fr)}
+.flowboard .note{position:relative;place-self:stretch;aspect-ratio:1;padding:.8em .85em;background:#FFD966;
+  box-shadow:0 .11em .1em rgba(0,0,0,.02),0 .14em .24em rgba(0,0,0,.04),0 .38em .48em rgba(0,0,0,.08)}
+.flowboard .note b{display:block;margin-bottom:.22em;font-weight:600;color:rgba(0,0,0,.88)}
+.flowboard .ui{white-space:nowrap}
+/* the number of the decision below that belongs to this screen */
+.flowboard .pin{position:absolute;left:-.55em;top:-.55em;display:grid;place-items:center;width:1.62em;height:1.62em;border-radius:50%;
+  background:var(--line);color:#fff;font-size:.86em;font-weight:600;font-style:normal;line-height:1}
+/* a connector from the note before: a line with an arrowhead, across the gap */
+.flowboard .note.in::before{content:"";position:absolute;left:auto;top:50%;right:calc(100% + .78em);width:calc(var(--g) - 1.1em);height:0;margin-top:-.75px;border-radius:0;background:none;border-top:1.5px solid var(--line)}
+.flowboard .note.in::after{content:"";position:absolute;top:50%;right:calc(100% + .3em);width:0;height:0;margin-top:-.3em;border-left:.5em solid var(--line);border-top:.3em solid transparent;border-bottom:.3em solid transparent}
+.flowboard .s2 > .notes > .note:first-child::before,.flowboard .s2 > .notes > .note:first-child::after,
+.flowboard .s3 > .notes > .note:first-child::before,.flowboard .s3 > .notes > .note:first-child::after,
+.flowboard .s5 > .notes > .note:first-child::before,.flowboard .s5 > .notes > .note:first-child::after{display:none}
+/* the other way to checkout: a sentence under the notes of its stage */
+.flowboard .alt{display:block;margin:0 var(--p) var(--p);padding-top:.6em;border-top:1.5px dashed var(--line);font-size:.96em}
+@media (max-width:379px){.flowboard .board{--p:.7em;padding:.9em;font-size:11.5px}.flowboard .note{padding:.7em .75em}}
+@media (min-width:700px){
+  .flowboard .fb{grid-template-columns:repeat(4,minmax(0,1fr));max-width:58em}
+  .flowboard .st{grid-column:1 / 3;grid-row:1}
+  .flowboard .st.s2{grid-column:3 / 5}
+  .flowboard .st.s3{grid-column:1;grid-row:2}
+  .flowboard .st.s4{grid-column:2;grid-row:2}
+  .flowboard .st.s5{grid-column:3;grid-row:2}
+  .flowboard .s2 > .notes > .note:first-child::before,.flowboard .s5 > .notes > .note:first-child::before{display:block}
+  .flowboard .s2 > .notes > .note:first-child::after,.flowboard .s5 > .notes > .note:first-child::after{display:block}
+}
+@supports (grid-template-columns:subgrid){@media (min-width:1100px){
+  .flowboard .board{--g:calc(2 * var(--p) + var(--G));font-size:clamp(11.3px,.98vw,13px);
+    --S:calc((min(96vw,1280px) - 2px - 2.6em - 10 * var(--p) - 2 * var(--g) - 4 * var(--G)) / 7)}
+  .flowboard .fb{max-width:none;gap:0;grid-template-rows:auto var(--p) minmax(var(--S),auto) var(--p) 3.1em;
+    grid-template-columns:var(--p) minmax(0,1fr) var(--g) minmax(0,1fr) var(--p) var(--G) var(--p) minmax(0,1fr) var(--g) minmax(0,1fr) var(--p) var(--G) var(--p) minmax(0,1fr) var(--p) var(--G) var(--p) minmax(0,1fr) var(--p) var(--G) var(--p) minmax(0,1fr) var(--p)}
+  .flowboard .st{display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;grid-row:1 / 5;grid-column:1 / 6}
+  .flowboard .st.s2{grid-column:7 / 12}
+  .flowboard .st.s3{grid-column:13 / 16;grid-row:1 / 5}
+  .flowboard .st.s4{grid-column:17 / 20;grid-row:1 / 5}
+  .flowboard .st.s5{grid-column:21 / 24;grid-row:1 / 5}
+  .flowboard .st-name{grid-row:1;grid-column:1 / -1}
+  .flowboard .notes,.flowboard .s3 .notes,.flowboard .s4 .notes,.flowboard .s5 .notes{grid-row:3;grid-column:1 / -1;grid-template-columns:subgrid;column-gap:0;padding:0}
+  .flowboard .note{grid-column:2;aspect-ratio:auto}
+  .flowboard .note + .note{grid-column:4}
+  .flowboard .st > .notes > .note:first-child::before,.flowboard .st > .notes > .note:first-child::after{display:block}
+  /* the other way becomes a dashed line under the boxes, from the product page to checkout */
+  .flowboard .alt{position:absolute;z-index:2;box-sizing:border-box;margin:0;
+    left:calc(var(--p) - 2px + (100% + 4px - var(--g) - 2 * var(--p)) / 4);width:calc(100% + var(--G) + 4px);top:calc(100% - var(--p) + 2px + .3em);
+    padding:calc(var(--p) + .5em) .6em .4em;border:1.5px dashed var(--line);border-top:0;border-radius:0 0 .7em .7em;text-align:center;white-space:nowrap}
+  .flowboard .alt::after{content:"";position:absolute;right:calc(-.3em - .75px);top:-.12em;border-bottom:.5em solid var(--line);border-left:.3em solid transparent;border-right:.3em solid transparent}
+}}

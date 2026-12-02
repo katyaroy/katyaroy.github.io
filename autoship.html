@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=45">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Sans:wght@400;500;600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=46">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 <script src="motion.js?v=2" defer></script>
 </head>
@@ -37,7 +37,7 @@
 
   <span class="tag">E-commerce · Web</span>
   <h1>Autoship — recurring delivery</h1>
-  <p class="sub">A new way to shop — delivered to a Russian market that didn&#39;t know it yet. Seven years on, it is still on the store&#39;s homepage.</p>
+  <p class="sub">A new way to shop, introduced to a Russian market that hadn&#39;t seen it before. Seven years on, it is still on the store&#39;s homepage.</p>
   <div class="cover" data-parallax>
     <div class="cover-bg" aria-hidden="true">
       <img class="b b1" src="img/autoship-3.png" alt="" loading="lazy">
@@ -55,21 +55,21 @@
 
   <section>
     <h2>Overview</h2>
-    <p>The company wanted a completely new way to order — automatic, scheduled recurring delivery (set the frequency, weekday and time). In 2019 this didn&#39;t exist in the Russian market, so <strong>user education mattered as much as the interface</strong>. We adapted a model already proven by US retailers and re-validated it for local customers. Within the team, I worked on the parts that carried that trust — the awareness touchpoints and the checkout. After launch, the company expanded the bet into a broader checkout redesign.</p>
+    <p>The company wanted a completely new way to order — automatic, scheduled recurring delivery (set the frequency, weekday and time). In 2019 this didn&#39;t exist in the Russian market, so <strong>explaining it to customers mattered as much as the interface</strong>. We adapted a model that already worked for US retailers and tested it again with local customers. Within the team, I worked on the places where customers first hear about Autoship and on the checkout. After launch, the company expanded the work into a broader checkout redesign.</p>
   </section>
 
   <section>
     <h2>The problem</h2>
-    <p>Launching recurring delivery wasn&#39;t a feature problem — it was a <strong>behavior problem</strong>; the biggest risk was confusing customers with something they&#39;d never seen. The business case was broad: save customers time and build loyalty, grow recurring revenue, and — the less obvious win — <strong>make demand predictable</strong>, so the company always knows how much to reorder from suppliers. It was a genuinely new approach, and a real bet that might not have flown.</p>
+    <p>The hard part of launching recurring delivery was the <strong>new behavior</strong>, more than the feature. The biggest risk was confusing customers with something they&#39;d never seen. The business case was broad: save customers time and build loyalty, grow recurring revenue and, less obviously, <strong>make demand predictable</strong>, so the company always knows how much to reorder from suppliers. It was a new approach for this market, and it might not have worked.</p>
   </section>
 
   <section>
     <h2>Research &amp; discovery</h2>
-    <p>We built on real input, not assumptions:</p>
+    <p>We started with research:</p>
     <ul>
       <li>Interviewed <strong>customers and call center staff</strong> about expectations and real pain points.</li>
-      <li>Studied <strong>US retailers</strong> where subscription already worked — with the explicit caution that <em>what works abroad may not transfer here.</em></li>
-      <li><strong>Corridor-tested</strong> prototypes to check the purchase flow and the new terminology read clearly.</li>
+      <li>Studied <strong>US retailers</strong> where subscription already worked, keeping in mind that <em>what works abroad may not work here.</em></li>
+      <li><strong>Corridor-tested</strong> prototypes to check that the purchase flow and the new terms were clear.</li>
     </ul>
     <div class="gallery3">
       <figure><img class="zoomable" src="img/autoship-audience.svg" alt="Target audience segments" loading="lazy"><figcaption>Target audience — segments &amp; motivations</figcaption></figure>
@@ -81,62 +81,116 @@
 
   <section>
     <h2>Key design decisions</h2>
-    <p>We framed Autoship around a few key decisions, and I&#39;ve flagged the two I owned:</p>
+    <p>We framed Autoship around a few key decisions, and I&#39;ve flagged the two I owned. They follow the user&#39;s journey from the map above. Each decision sits next to the question the user has at that point and the stage of the journey that question comes from.</p>
 
-    <div class="dec flat">
-      <h3>Opt-in, layered on top of normal shopping</h3>
-      <div class="ln"><b>Decision:</b> add to cart as usual, then <em>optionally</em> turn on Autoship — not every product suits recurring purchase.</div>
-      <div class="ln"><b>Why:</b> introduce the new model without forcing it or breaking the familiar flow.</div>
-      <div class="ln"><b>Trade-off:</b> lower visibility than forcing it — accepted to protect clarity and trust.</div>
-    </div>
+    <!-- The user flow as a board, drawn in the look of the research boards above. Its rules are at the end of case.css. -->
+    <figure class="wideshot flowboard" id="user-flow">
+      <div class="board">
+        <ol class="fb" role="list">
+          <li class="st s1"><span class="st-name">Awareness</span>
+            <ol class="notes" role="list">
+              <li class="note"><i class="pin" aria-hidden="true">1</i><b>Homepage</b> On the Autoship banner, clicks <span class="ui">"Find out more"</span>.</li>
+              <li class="note in"><b>Autoship page</b> Reads how Autoship works.</li>
+            </ol>
+          </li>
+          <li class="st s2"><span class="st-name">Autoship</span>
+            <ol class="notes" role="list">
+              <li class="note in"><i class="pin" aria-hidden="true">2</i><b>Product page</b> Sees the lower price with Autoship. Clicks <span class="ui">"Start autoship"</span>.</li>
+              <li class="note in"><i class="pin" aria-hidden="true">3</i><b>Autoship dialog</b> Starts a new Autoship or picks an existing one.</li>
+            </ol>
+            <span class="alt">or <span class="ui">"Add to cart"</span> and opt in at checkout</span>
+          </li>
+          <li class="st s3"><span class="st-name">Checkout and Autoship setup</span>
+            <ol class="notes" role="list">
+              <li class="note in"><i class="pin" aria-hidden="true">4</i><b>Checkout</b> Sets the first delivery day and the frequency. Pays.</li>
+            </ol>
+          </li>
+          <li class="st s4"><span class="st-name">Confirmation and Feedback</span>
+            <ol class="notes" role="list">
+              <li class="note in"><b>Confirmation call</b> A person from the call center confirms the order.</li>
+            </ol>
+          </li>
+          <li class="st s5"><span class="st-name">Post-Purchase Experience</span>
+            <ol class="notes" role="list">
+              <li class="note in"><i class="pin" aria-hidden="true">5</i><b>My Account</b> Changes the schedule, skips a delivery or cancels.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      <figcaption>User flow through the stages of the journey map above, from the homepage banner to My Account. The numbers match the decisions below.</figcaption>
+    </figure>
 
-    <div class="dec flat">
-      <h3>Sell it where the decision happens — the product card</h3>
-      <div class="ln"><b>From research:</b> "lack of detailed product information" was a pain point — and the product page is where people decide.</div>
-      <div class="ln"><b>Decision:</b> show the price comparison and benefits inline, with immediate setup. Logged-in users get an Autoship suggestion; others are prompted to log in.</div>
-      <div class="ln"><b>Why:</b> explain the value at the moment of intent, not in a separate funnel.</div>
-      <div class="ln"><b>Trade-off:</b> more to fit on an already-busy product card — worth it to catch intent at the moment it forms.</div>
-    </div>
-
-    <div class="dec flat">
-      <h3>A checkout that reassures <span class="mine">My work</span></h3>
-      <div class="ln"><b>From research:</b> "confusing checkout process and payment options" was one of the top pain points.</div>
-      <div class="ln"><b>Decision:</b> a distinct checkout header that signals security without distraction; Autoship limited to the store&#39;s own delivery (operational control), while regular orders kept all methods.</div>
-      <div class="ln"><b>Why:</b> a recurring payment has to feel safe, or people won&#39;t commit to it.</div>
-      <div class="ln"><b>Trade-off:</b> less delivery flexibility on subscriptions — a deliberate trade for reliability.</div>
-    </div>
-
-    <div class="dec flat">
-      <h3>Easy exit = trust to commit</h3>
-      <div class="ln"><b>From research:</b> "difficulty managing and cancelling subscriptions" came up again and again.</div>
-      <div class="ln"><b>Decision:</b> change, cancel, skip the next delivery, or restart any time; manage individual deliveries.</div>
-      <div class="ln"><b>Why:</b> people only commit to recurring billing if leaving is effortless.</div>
-      <div class="ln"><b>Trade-off:</b> frictionless exit makes churning easy too — accepted, because trust to start beats lock-in.</div>
-    </div>
-
-    <div class="dec flat">
-      <h3>Educate across every touchpoint <span class="mine">My work</span></h3>
-      <div class="ln"><b>Decision:</b> build awareness through banners, slider, product cards and cart, plus a dedicated page explaining Autoship "in simple language".</div>
-      <div class="ln"><b>Why:</b> a behavior nobody has seen has to be taught where people already are.</div>
-      <div class="ln"><b>Trade-off:</b> more surfaces to keep consistent — the cost of teaching a behavior nobody has seen.</div>
-    </div>
-
-    <figure class="fig uniform"><img class="zoomable" src="img/autoship-3.png" alt="Autoship on the product card" loading="lazy"><figcaption>Sold on the product card, with price comparison</figcaption></figure>
-    <figure class="fig uniform"><img class="zoomable" src="img/autoship-11.png" alt="Opt-in modal" loading="lazy"><figcaption>Opt-in: start new or reuse an Autoship</figcaption></figure>
-    <figure class="fig uniform"><img class="zoomable" src="img/autoship-7.png" alt="Autoship setup at checkout" loading="lazy"><figcaption>Setting up frequency &amp; first delivery at checkout</figcaption></figure>
-    <figure class="fig uniform"><img class="zoomable" src="img/autoship-9.png" alt="Manage autoships" loading="lazy"><figcaption>Manage, skip or cancel any time</figcaption></figure>
-    <figure class="fig uniform"><img class="zoomable" src="img/autoship-14.png" alt="Homepage autoship banner" loading="lazy"><figcaption>Educated across touchpoints — homepage banner</figcaption></figure>
+    <ol class="path">
+      <li>
+        <div class="at"><span class="n" aria-hidden="true">1</span><span class="where">Homepage</span><span class="q">What is Autoship?</span></div>
+        <div class="dec flat">
+          <h3>Explain Autoship wherever people shop <span class="mine">My work</span></h3>
+          <div class="ln from"><b>User journey: Awareness</b> The user sees a banner about Autoship and follows it to the Autoship page.</div>
+          <div class="ln"><b>Decision:</b> build awareness through banners, slider, product cards and cart, plus a dedicated page explaining Autoship "in simple language".</div>
+          <div class="ln"><b>Why:</b> nobody had seen this before, so it had to be explained in the places people already visit.</div>
+          <div class="ln"><b>Trade-off:</b> more places to keep consistent. That was the cost of explaining something new.</div>
+        </div>
+        <figure class="fig uniform"><img class="zoomable" src="img/autoship-14.png" alt="Homepage autoship banner" loading="lazy"><figcaption>The Autoship banner on the homepage</figcaption></figure>
+      </li>
+      <li>
+        <div class="at"><span class="n" aria-hidden="true">2</span><span class="where">Product page</span><span class="q">What do I save?</span></div>
+        <div class="dec flat">
+          <h3>Sell it where the decision happens — the product card</h3>
+          <div class="ln from"><b>User journey: Autoship</b> The user compares prices with and without Autoship to choose the best one and save.</div>
+          <div class="ln"><b>From research:</b> "lack of detailed product information" was a pain point — and the product page is where people decide.</div>
+          <div class="ln"><b>Decision:</b> show the price comparison and benefits inline, with immediate setup. Logged-in users get an Autoship suggestion; others are prompted to log in.</div>
+          <div class="ln"><b>Why:</b> people see the benefit at the moment they decide to buy, without leaving the product page.</div>
+          <div class="ln"><b>Trade-off:</b> more to fit on an already busy product card. It was worth it, because that&#39;s where people make up their minds.</div>
+        </div>
+        <figure class="fig uniform"><img class="zoomable" src="img/autoship-3.png" alt="Autoship on the product card" loading="lazy"><figcaption>Sold on the product card, with price comparison</figcaption></figure>
+      </li>
+      <li>
+        <div class="at"><span class="n" aria-hidden="true">3</span><span class="where">Autoship dialog</span><span class="q">Do I need it for this product?</span></div>
+        <div class="dec flat">
+          <h3>Opt-in, layered on top of normal shopping</h3>
+          <div class="ln from"><b>User journey: Autoship</b> With the food in the cart, the user explores the Autoship option.</div>
+          <div class="ln"><b>Decision:</b> add to cart as usual, then <em>optionally</em> turn on Autoship — not every product suits recurring purchase.</div>
+          <div class="ln"><b>Why:</b> introduce the new model without forcing it or breaking the familiar flow.</div>
+          <div class="ln"><b>Trade-off:</b> fewer people notice Autoship than if we had forced it. We accepted that to keep the flow clear and not lose customers&#39; trust.</div>
+        </div>
+        <figure class="fig uniform"><img class="zoomable" src="img/autoship-11.png" alt="Opt-in modal" loading="lazy"><figcaption>Opt-in: start new or reuse an Autoship</figcaption></figure>
+      </li>
+      <li>
+        <div class="at"><span class="n" aria-hidden="true">4</span><span class="where">Checkout</span><span class="q">Is a recurring payment safe?</span></div>
+        <div class="dec flat">
+          <h3>A checkout that reassures <span class="mine">My work</span></h3>
+          <div class="ln from"><b>User journey: Checkout and Autoship setup</b> The user is concerned about the security of online transactions.</div>
+          <div class="ln"><b>From research:</b> "confusing checkout process and payment options" was one of the top pain points.</div>
+          <div class="ln"><b>Decision:</b> a separate checkout header with a "Secure payment" mark and without the store navigation; Autoship orders used only the store&#39;s own delivery, which the company controls, while regular orders kept all methods.</div>
+          <div class="ln"><b>Why:</b> a recurring payment has to feel safe, or people won&#39;t commit to it.</div>
+          <div class="ln"><b>Trade-off:</b> fewer delivery options for Autoship orders. We chose that on purpose, to keep delivery reliable.</div>
+        </div>
+        <figure class="fig uniform"><img class="zoomable" src="img/autoship-7.png" alt="Autoship setup at checkout" loading="lazy"><figcaption>Setting up frequency &amp; first delivery at checkout</figcaption></figure>
+      </li>
+      <li>
+        <div class="at"><span class="n" aria-hidden="true">5</span><span class="where">My Account</span><span class="q">Can I stop when I want?</span></div>
+        <div class="dec flat">
+          <h3>Easy to leave, so people are willing to start</h3>
+          <div class="ln from"><b>User journey: Post-Purchase Experience</b> After the first delivery, the user may change Autoship preferences in their account.</div>
+          <div class="ln"><b>From research:</b> "difficulty managing and cancelling subscriptions" came up again and again.</div>
+          <div class="ln"><b>Decision:</b> change, cancel, skip the next delivery, or restart any time; manage individual deliveries.</div>
+          <div class="ln"><b>Why:</b> people only commit to recurring billing if leaving is easy.</div>
+          <div class="ln"><b>Trade-off:</b> an easy exit means some customers will leave. We accepted that, because people sign up only if they know they can stop.</div>
+        </div>
+        <figure class="fig uniform"><img class="zoomable" src="img/autoship-9.png" alt="Manage autoships" loading="lazy"><figcaption>Manage, skip or cancel any time</figcaption></figure>
+      </li>
+    </ol>
   </section>
 
   <section>
     <h2>Human-first, then automated</h2>
-    <p>At launch, every Autoship order was confirmed by a person in the call center — and that was <strong>deliberate</strong>. The behavior was brand new, so a human could explain how it worked and answer the questions people had. The trade-off was real: it was manual, didn&#39;t scale, and a call isn&#39;t what every customer wants. So as Autoship became familiar, we moved to <strong>automated confirmation</strong>. Human-first while it was unfamiliar; automated once it wasn&#39;t.</p>
+    <p>At launch, every Autoship order was confirmed by a person in the call center — and that was <strong>deliberate</strong>. The behavior was brand new, so a human could explain how it worked and answer the questions people had. The downside: it was manual, it didn&#39;t scale, and not every customer wants a call. So as Autoship became familiar, we moved to <strong>automated confirmation</strong>.</p>
   </section>
 
   <section>
     <h2>Outcome</h2>
     <ul>
-      <li>Autoship shipped live on the site — and the company chose to <strong>expand the work into a broader cart, checkout, navigation and login redesign</strong>.</li>
+      <li>Autoship went live on the site, and the company chose to <strong>expand the work into a broader cart, checkout, navigation and login redesign</strong>.</li>
       <li>Seven years on, Autoship is <strong>still on the store&#39;s homepage</strong>, with the same offer as in 2019: set it up and save up to 30%.</li>
       <li>We introduced recurring delivery <strong>before it became a standard pattern</strong>.</li>
     </ul>
@@ -145,9 +199,9 @@
   <section>
     <h2>What I learned</h2>
     <ul>
-      <li><strong>Introducing a new behavior is mostly education, not UI.</strong> Giving people a mental model for something they&#39;d never done was harder than any screen.</li>
-      <li><strong>Adapting a proven pattern isn&#39;t copying it.</strong> A model that worked in the US couldn&#39;t be lifted into different habits and trust — you re-validate, you don&#39;t assume it transfers.</li>
-      <li><strong>A flow isn&#39;t "done" at the screen.</strong> The manual call center step taught me the operational reality is part of the experience — design the system, not just the UI.</li>
+      <li><strong>Introducing a new behavior is mostly about explaining it.</strong> Helping people picture something they&#39;d never done was harder than designing any screen.</li>
+      <li><strong>A pattern that works elsewhere still has to be tested here.</strong> What worked in the US met different habits and a different level of trust, so we checked it again with local customers.</li>
+      <li><strong>A flow doesn&#39;t end at the screen.</strong> The manual call center step taught me that operations are part of the experience, so I look at what happens around the screens too.</li>
       <li><strong>Make it easy to leave and people are willing to start.</strong> Easy skip, pause and cancel was what made customers willing to commit to recurring billing.</li>
     </ul>
   </section>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=45">
+<link rel="stylesheet" href="case.css?v=46">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 <script src="motion.js?v=2" defer></script>
 </head>
@@ -65,6 +65,147 @@
       <div class="stat"><div class="n">150+</div><div class="l">of my own commits in the SwiftUI codebase</div></div>
     </div>
     <p class="statnote">App Store Connect and Firebase Analytics, 90 days to mid-November 2026.</p>
+  </section>
+
+  <section>
+    <h2>Why I built RunPlan — a personal pain</h2>
+    <p>Training for the marathon was stressful, and the distance alone was scary. I needed a tool to structure my prep and reduce the anxiety. But while looking for the right app, I kept hitting the same pain points:</p>
+    <ul>
+      <li><strong>I had to keep the whole plan in my head.</strong> Every run started with the same question — what day is it, and what am I supposed to do today? Nike Run Club&#39;s "Day&nbsp;1, Day&nbsp;2" logic ignored the calendar, so every week: <em>"it&#39;s Wednesday, am I on Day&nbsp;3 or 4?"</em></li>
+      <li><strong>I had to pace the run myself, eyes glued to the watch.</strong> Apple&nbsp;Workouts tracks a run but doesn&#39;t guide one — so I planned and counted my own intervals, checking the screen constantly to know where I was in the workout.</li>
+      <li><strong>Friction before I could even start.</strong> Runkeeper hid the plan behind logins and paywalls, and its watch sync kept failing.</li>
+      <li><strong>Too much app for a simple need.</strong> Runna was genuinely good — but a whole ecosystem and subscription. I wanted a tool, not another platform.</li>
+      <li><strong>The closest idea, on the wrong hardware.</strong> Garmin does calendar-based plans on the watch — but the setup is fiddly, and it needs a separate ecosystem and a new watch, overkill when I already had an Apple&nbsp;Watch.</li>
+    </ul>
+    <div class="figrow cols2">
+      <figure class="fig"><img src="img/rp-pain-calendar.svg" alt="Day-numbering cognitive load" loading="lazy"><figcaption>"Day 3 or 4? Did I miss one?" — the cognitive load of day-numbered plans</figcaption></figure>
+      <figure class="fig"><img src="img/rp-pain-fatigue.svg" alt="Feature fatigue" loading="lazy"><figcaption>Feature fatigue — coaching, community, shop, chat all piled on the run</figcaption></figure>
+    </div>
+    <p class="painsum">Day after day I was deciding what and how to run, filtering a lot of noise to find what actually worked instead of distracting me. That pulled energy from the training itself and wore down my motivation. So I decided to build the tool: <strong>plans as structured as Garmin&#39;s, in an app that feels native on Apple&nbsp;Watch</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Constraints we chose — and why they help</h2>
+    <p>To do one thing well, I limited the product with three hard rules:</p>
+    <ul>
+      <li><strong>Apple Watch only:</strong> runners follow the workout on the watch, so I chose one watch done well over a wider audience.</li>
+      <li><strong>No login:</strong> you open the app and build a plan. A sign-up screen is where a new app loses the most people early on.</li>
+      <li><strong>No social features:</strong> Apple Fitness and Strava already handle sharing, so RunPlan stays focused on the workout.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Key product decisions</h2>
+
+    <div class="dec flat">
+      <h3>Removing decision fatigue: anchoring to a real calendar</h3>
+      <div class="ln"><b>Problem:</b> generic "Day 1, Day 2" plans force you to constantly decide when to run — and that extra decision fatigue often leads to procrastination and skipped workouts.</div>
+      <div class="ln"><b>Decision:</b> we anchored workouts to actual days of the week (e.g. "Tuesdays are always for intervals").</div>
+      <div class="ln"><b>Why:</b> when the day is already set, there&#39;s nothing to decide, and the run becomes a habit.</div>
+      <div class="ln"><b>Trade-off:</b> we gave up "run anytime" flexibility on purpose, because fixed days are what make a routine stick.</div>
+    </div>
+    <figure class="fig uniform"><img src="img/rp-calendar.svg" alt="RunPlan plan list and calendar — workouts on real weekdays" loading="lazy"><figcaption>Left — Nike: no real calendar, just "Day&nbsp;1, Day&nbsp;2…", so it&#39;s never clear what to run today. Right — RunPlan: a real calendar with a clear, planned structure, so you know exactly what to run on which day.</figcaption></figure>
+
+    <div class="dec flat">
+      <h3>The plan has to actually work</h3>
+      <div class="ln"><b>Problem:</b> a beautiful interface can&#39;t fix a bad training plan. If the running logic behind it is weak, good UX won&#39;t help.</div>
+      <div class="ln"><b>Decision:</b> we built a training engine on established running methods, instead of generating workouts at random.</div>
+      <div class="ln"><b>Why:</b> runners trust an app when the training works. The training itself is the core product, and it has to be good.</div>
+      <div class="ln"><b>My role:</b> my co-founder built the algorithms behind the engine, and my job was to make that math easy to read in the interface. I kept the proper running terms and designed the app to explain the "what and why" of every run, so before each workout you can see what&#39;s coming.</div>
+    </div>
+    <figure class="fig uniform"><img src="img/rp-substance.svg" alt="In-app plan structure — goals, training phases and run types explained" loading="lazy"><figcaption>Pick a plan, then see its real structure — a clear four-phase arc (Foundation → Strength → Speed → Taper), with every run type explained in plain language.</figcaption></figure>
+
+    <div class="dec flat">
+      <h3>Playing nice with Apple Fitness</h3>
+      <div class="ln"><b>Problem:</b> runners care about their Apple Fitness history and Activity Rings. When a third-party app keeps runs to itself or syncs badly, people get frustrated and stop using it.</div>
+      <div class="ln"><b>Decision:</b> we built our own native watch tracker and an Activity screen in the app for a detailed look at each run. Every completed run also syncs to Apple Fitness right away, together with its interval splits and workout type.</div>
+      <div class="ln"><b>Why:</b> runners shouldn&#39;t have to choose between detailed stats and the Apple history they already have. They get the detail in RunPlan and the same run, with its structure, in Apple Health.</div>
+      <div class="ln"><b>Trade-off:</b> a custom tracker that maps intervals onto Apple&#39;s HealthKit rules correctly is a lot of engineering, and it ties us to their ecosystem. It&#39;s worth it, because getting this right is what makes the app feel polished and easy to use.</div>
+    </div>
+
+    <figure class="fig uniform"><img src="img/rp-fitness.svg" alt="Completed run shown in Apple Fitness and in RunPlan&#39;s dark-theme analytics" loading="lazy"><figcaption>The completed workout synced into Apple&nbsp;Fitness (left), and RunPlan&#39;s own in-app Activity view (right).</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Designing for the wrist (watchOS)</h2>
+    <p>Because the run happens on the wrist, I designed for the Apple&nbsp;Watch first. Underneath is a loop between devices that the runner never sees: RunPlan sets the plan, the Watch guides the live run, Apple&nbsp;Fitness tracks the data, and progress syncs back to the app. Making that loop work reliably was the hardest technical part.</p>
+    <figure class="fig uniform"><img src="img/rp-device-loop.svg" alt="The device loop — RunPlan sets the plan, Apple Watch guides the live run, Apple Fitness tracks the data, progress syncs back to the app" loading="lazy"><figcaption>One loop: RunPlan owns the plan, the watch runs it, Apple Fitness tracks, and progress syncs back.</figcaption></figure>
+    <p>To design an interface that works while someone is moving, I built it around three principles:</p>
+
+    <h3>Minimize cognitive load — one question per glance</h3>
+    <p>When you&#39;re running hard, doing math or reading busy screens is impossible. So I designed each screen to answer a single question at a glance. For interval training, I built the screen around a few clear cues:</p>
+    <ul>
+      <li><strong>Time remaining:</strong> a large countdown tells you exactly how much longer to push, so there&#39;s no math to do mid-stride.</li>
+      <li><strong>On target or not:</strong> a bar shows whether you&#39;re hitting your target pace or heart rate. It&#39;s green when you are and red when you&#39;re not.</li>
+      <li><strong>Current phase:</strong> the whole screen changes color. Yellow means an active interval, green means rest, and white means a warm-up or cool-down.</li>
+    </ul>
+    <p>The zone also reads from the marker&#39;s position, not color alone — so it works for color-blind runners too.</p>
+    <figure class="video" id="watch-video">
+      <video controls playsinline preload="none" poster="img/rp-voice-cues-poster.jpg" width="602" height="720">
+        <source src="img/rp-voice-cues.mp4" type="video/mp4">
+        <track kind="captions" src="img/rp-voice-cues.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption>An interval workout on the watch, 55&nbsp;seconds, with sound.</figcaption>
+    </figure>
+
+    <h3>Design for feel</h3>
+    <p>A big frustration with standard trackers is having to break your running form to look at your wrist. So I designed the experience around <strong>haptics</strong>, not just visuals — a distinct tap when a workout starts, when an interval changes, and when you hit a milestone. The result: you know where you are in the workout without looking down. Since November&nbsp;2026 the watch also speaks.</p>
+    <a class="dive" id="voice" href="runplan-voice.html"><span class="k">Deep dive</span><b>Voice Cues: what the watch says, and when</b><i aria-hidden="true"></i></a>
+
+    <h3>Test on real runs</h3>
+    <p>The simulator only tells you whether the design fits the screen. To know the UX actually works for a runner, I tested everything on a real device, on actual runs — seeing the screens and feeling the haptics on a moving wrist was the only real test.</p>
+
+    <figure class="fig"><img src="img/rp-watch-test.jpg" alt="RunPlan running on two Apple Watches side by side on a run" loading="lazy"><figcaption>Testing on real runs — RunPlan on two Apple Watches at once, out on an actual run.</figcaption></figure>
+    <p><strong>Does it hold up?</strong> In the last 90&nbsp;days runners started 1,080 workouts on the watch and finished 904 of them, 84%.</p>
+  </section>
+
+  <section>
+    <h2>Talking to runners</h2>
+    <p>I talked to runners before and after launch — I gave early MVPs to beginners and casual runners to test the basic flow, and asked people how they train.</p>
+    <p>Most ran with no plan or structure — <em>"I just run when I have time."</em></p>
+    <p>Watching other runners showed me a problem I&#39;d have missed on my own. The first time someone opened the app, we asked for location and health access straight away — and I could see people hesitate. They hadn&#39;t seen any value yet, so why would they trust us with it? <strong>We changed the order:</strong> first we ask the goal — run for yourself, or train for a race — then let people build their first plan. We ask for location and health only after that, when tracking a run actually means something.</p>
+    <figure class="fig uniform"><img src="img/rp-onboarding.svg?v=2" alt="Onboarding before and after — value first, permissions in context" loading="lazy"><figcaption>Onboarding, before &amp; after. I moved value to the front — pick a goal on screen&nbsp;1, get a plan by screen&nbsp;2. Permissions move later, each asked in context. Before, runners hit setup and permission screens before anything useful.</figcaption></figure>
+    <p><strong>Where it stands now:</strong> of the 1,043 people who opened the app in the last 90&nbsp;days, 1,003 finished onboarding (96%) and 966 created a plan (93%).</p>
+    <p><strong>Since launch, runners write to us.</strong> The email address in Settings reaches me, and emails come in six languages. I answer each one and usually ask a question back. Their reports became bug fixes that were live within a week, and their requests shipped in November&nbsp;2026: a kilometers-or-miles setting, heart-rate zones set by hand, a watch-face complication.</p>
+    <a class="dive" id="emails" href="runplan-feedback.html"><span class="k">Deep dive</span><b>From a runner&#39;s email to a release</b><i aria-hidden="true"></i></a>
+  </section>
+
+  <section>
+    <h2>How we ship — two people, AI-native</h2>
+    <p>My co-founder owns the algorithms and heavy logic. I own the product surface — research, UX/UI, the marketing site, App&nbsp;Store, analytics and QA — and I ship design changes straight into the code with AI (Claude&nbsp;Code, Gemini and ChatGPT, from the terminal). When iOS&nbsp;26 brought Liquid Glass, I redesigned the whole app to it in code.</p>
+    <p>We release about once a month and pick what&#39;s next by what will help runners most, without a fixed roadmap. We simplified <strong>onboarding</strong> before polishing the activity view, because a smoother first run matters more than a nicer screen deep in the app. There&#39;s no handoff between design and code, so the two of us ship more than a team this size usually does.</p>
+    <p>Day to day it&#39;s a tight loop — <strong>idea &rarr; build in code &rarr; test on a real run &rarr; debug &rarr; repeat.</strong> At this size, debugging <em>is</em> part of the design work.</p>
+    <figure class="fig uniform"><img src="img/rp-ship-flow.svg" alt="The ship loop — idea, build, test on a real run, debug, release, repeating about monthly" loading="lazy"><figcaption>A tight build&ndash;test&ndash;debug loop on real runs — and back around, about once a month.</figcaption></figure>
+    <a class="dive" id="how-i-work" href="runplan-how-i-work.html"><span class="k">Deep dive</span><b>How I work: designed in Figma, shipped in SwiftUI</b><i aria-hidden="true"></i></a>
+  </section>
+
+  <section>
+    <h2>Live on the App Store &amp; growing</h2>
+    <p>RunPlan has structured plans from 5K to a full marathon, plus maintenance routines.</p>
+    <p>The app is growing organically: <strong>978 first-time installs in the last 90&nbsp;days, 5.5 times the 90&nbsp;days before</strong>, most of them from App&nbsp;Store search. Of the people who open the app, 93% create a plan.</p>
+    <p>The weak spot is the step onto the wrist: only 206 of the 966 plan creators, about one in five, started a workout on the watch. I found the cause in our analytics and reworked that hand-off. The fix shipped in November&nbsp;2026.</p>
+    <a class="dive" id="watch" href="runplan-watch.html"><span class="k">Deep dive</span><b>Four out of five never reach the watch</b><i aria-hidden="true"></i></a>
+    <p><a href="https://apps.apple.com/us/app/run-plan-train-track/id6743841245" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">View RunPlan on the App&nbsp;Store &#8599;</a></p>
+  </section>
+
+  <section>
+    <h2>What I learned</h2>
+    <ul>
+      <li><strong>A "simple" idea is rarely simple.</strong> "A calendar of runs" hid a surprisingly complex plan engine underneath.</li>
+      <li><strong>The hardest problems are invisible.</strong> Reliable watch&ndash;phone sync was more work than any screen — and it&#39;s what makes the app feel effortless.</li>
+      <li><strong>AI changed our slope.</strong> Shipping code with AI alongside design, two of us move well above our size.</li>
+      <li><strong>Built isn&#39;t adopted.</strong> The product was the easier half; getting it to runners is the next thing to crack.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What&#39;s next</h2>
+    <p>Two of the three things on the roadmap have shipped since I first wrote this: <strong>new plan types</strong> and <strong>runner analytics and progress</strong>, with a race-time forecast. Voice Cues and the run on the Lock Screen shipped in late November&nbsp;2026. Still ahead: an engagement layer — <strong>streaks and a monthly-recap "stories" feature</strong> — to turn a plan into a habit people return to.</p>
+  </section>
+
+  <section id="deep-dives">
+    <h2>Deep dives</h2>
+    <p>Four parts of this project in more detail, each on its own page.</p>
     <div class="deep">
       <a class="dcard" href="runplan-watch.html">
         <span class="k">Deep dive · Data &rarr; design</span>
@@ -91,138 +232,6 @@
         <span class="more">Read<i aria-hidden="true"></i></span>
       </a>
     </div>
-  </section>
-
-  <section>
-    <h2>Why I built RunPlan — a personal pain</h2>
-    <p>Training for the marathon was stressful, and the distance alone was scary. I needed a tool to structure my prep and reduce the anxiety. But while looking for the right app, I kept hitting the same pain points:</p>
-    <ul>
-      <li><strong>I had to keep the whole plan in my head.</strong> Every run started with the same question — what day is it, and what am I supposed to do today? Nike Run Club&#39;s "Day&nbsp;1, Day&nbsp;2" logic ignored the calendar, so every week: <em>"it&#39;s Wednesday, am I on Day&nbsp;3 or 4?"</em></li>
-      <li><strong>I had to pace the run myself, eyes glued to the watch.</strong> Apple&nbsp;Workouts tracks a run but doesn&#39;t guide one — so I planned and counted my own intervals, checking the screen constantly to know where I was in the workout.</li>
-      <li><strong>Friction before I could even start.</strong> Runkeeper hid the plan behind logins and paywalls, and its watch sync kept failing.</li>
-      <li><strong>Too much app for a simple need.</strong> Runna was genuinely good — but a whole ecosystem and subscription. I wanted a tool, not another platform.</li>
-      <li><strong>The closest idea, on the wrong hardware.</strong> Garmin does calendar-based plans on the watch — but the setup is fiddly, and it needs a separate ecosystem and a new watch, overkill when I already had an Apple&nbsp;Watch.</li>
-    </ul>
-    <div class="figrow cols2">
-      <figure class="fig"><img src="img/rp-pain-calendar.svg" alt="Day-numbering cognitive load" loading="lazy"><figcaption>"Day 3 or 4? Did I miss one?" — the cognitive load of day-numbered plans</figcaption></figure>
-      <figure class="fig"><img src="img/rp-pain-fatigue.svg" alt="Feature fatigue" loading="lazy"><figcaption>Feature fatigue — coaching, community, shop, chat all piled on the run</figcaption></figure>
-    </div>
-    <p class="painsum">Day after day I was deciding what and how to run, filtering a lot of noise to find what actually worked instead of distracting me. That pulled energy from the training itself and wore down my motivation. So I decided to build the tool — <strong>Garmin-grade structure with Apple-native smoothness</strong> — a personal pain, turned into a product.</p>
-  </section>
-
-  <section>
-    <h2>Constraints we chose — and why they help</h2>
-    <p>To deliver the best core experience, I narrowed the product scope with three hard rules:</p>
-    <ul>
-      <li><strong>Apple Watch only:</strong> prioritized context of use and app quality over broad market reach.</li>
-      <li><strong>No login:</strong> maximized time-to-value — removing the sign-up wall entirely eliminates the biggest early drop-off point.</li>
-      <li><strong>No social features:</strong> avoided feature bloat — we rely on Apple Fitness and Strava for sharing, keeping RunPlan purely focused on the workout.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Key product decisions</h2>
-
-    <div class="dec flat">
-      <h3>Removing decision fatigue: anchoring to a real calendar</h3>
-      <div class="ln"><b>Problem:</b> generic "Day 1, Day 2" plans force you to constantly decide when to run — and that extra decision fatigue often leads to procrastination and skipped workouts.</div>
-      <div class="ln"><b>Decision:</b> we anchored workouts to actual days of the week (e.g. "Tuesdays are always for intervals").</div>
-      <div class="ln"><b>Why:</b> removing the need to choose turns a daily struggle into an automatic habit.</div>
-      <div class="ln"><b>Trade-off:</b> we intentionally sacrificed "run anytime" flexibility in exchange for building real consistency.</div>
-    </div>
-    <figure class="fig uniform"><img src="img/rp-calendar.svg" alt="RunPlan plan list and calendar — workouts on real weekdays" loading="lazy"><figcaption>Left — Nike: no real calendar, just "Day&nbsp;1, Day&nbsp;2…", so it&#39;s never clear what to run today. Right — RunPlan: a real calendar with a clear, planned structure, so you know exactly what to run on which day.</figcaption></figure>
-
-    <div class="dec flat">
-      <h3>Substance over style: the plan has to actually work</h3>
-      <div class="ln"><b>Problem:</b> a beautiful interface can&#39;t fix a bad training plan. If the underlying running logic is weak, the best UX in the world won&#39;t matter.</div>
-      <div class="ln"><b>Decision:</b> we invested in a real, science-backed training engine based on proven running methodologies, not just randomly generated workouts.</div>
-      <div class="ln"><b>Why:</b> trust is built on results. The training itself is the core product, and it has to be genuinely good.</div>
-      <div class="ln"><b>My role:</b> while my co-founder built the complex algorithms behind the engine, my job was to translate that math into a human-centered UI. I didn&#39;t strip away proper running terminology; instead, I designed the app to explain the "what and why" of every run. By clearly outlining what awaits the user on their next workout, we turn abstract training science into accessible, intentional miles.</div>
-    </div>
-    <figure class="fig uniform"><img src="img/rp-substance.svg" alt="In-app plan structure — goals, training phases and run types explained" loading="lazy"><figcaption>Pick a plan, then see its real structure — a clear four-phase arc (Foundation → Strength → Speed → Taper), with every run type explained in plain language.</figcaption></figure>
-
-    <div class="dec flat">
-      <h3>Embracing the ecosystem: playing nice with Apple Fitness</h3>
-      <div class="ln"><b>Problem:</b> runners care deeply about their Apple Fitness history and Activity Rings. When a third-party app creates a data silo or syncs poorly, users get frustrated and abandon it.</div>
-      <div class="ln"><b>Decision:</b> we built our own native watch tracker and an in-app Activity dashboard for deep post-run analytics. But we didn&#39;t stop there: every completed run syncs instantly to Apple Fitness. We even enrich that sync by passing along detailed interval splits and workout types, making the native Apple data smarter.</div>
-      <div class="ln"><b>Why:</b> users shouldn&#39;t have to choose between specialized analytics and their existing Apple history. By offering deep insights inside RunPlan while feeding rich, structured data back to Apple Health, we give runners the best of both worlds.</div>
-      <div class="ln"><b>Trade-off:</b> building a custom tracker that flawlessly maps complex intervals to Apple&#39;s HealthKit rules is technically heavy and ties us strictly to their ecosystem. But doing it right is what makes the app feel premium and frictionless.</div>
-    </div>
-
-    <figure class="fig uniform"><img src="img/rp-fitness.svg" alt="Completed run shown in Apple Fitness and in RunPlan&#39;s dark-theme analytics" loading="lazy"><figcaption>The completed workout synced into Apple&nbsp;Fitness (left), and RunPlan&#39;s own in-app Activity view (right).</figcaption></figure>
-  </section>
-
-  <section>
-    <h2>Designing for the wrist (watchOS)</h2>
-    <p>Because the run happens on the wrist, the Apple&nbsp;Watch drove the entire UX. The foundation was an invisible loop between devices: RunPlan sets the plan, the Watch guides the live run, Apple&nbsp;Fitness tracks the data, and progress syncs back to the app. Making that loop feel seamless was the hardest technical part.</p>
-    <figure class="fig uniform"><img src="img/rp-device-loop.svg" alt="The device loop — RunPlan sets the plan, Apple Watch guides the live run, Apple Fitness tracks the data, progress syncs back to the app" loading="lazy"><figcaption>One seamless loop: RunPlan owns the plan, the watch runs it, Apple Fitness tracks, and progress syncs back.</figcaption></figure>
-    <p>To design an interface that works while someone is moving, I built it around three principles:</p>
-
-    <h3>Minimize cognitive load — one question per glance</h3>
-    <p>When you&#39;re running hard, doing math or reading busy screens is impossible. So I designed each screen to answer a single question at a glance. For interval training, I built the screen around a few clear cues:</p>
-    <ul>
-      <li><strong>Time remaining:</strong> a dominant countdown tells you exactly how much longer to push — no mental math mid-stride.</li>
-      <li><strong>Visual target tracking:</strong> a bar shows whether you&#39;re hitting your target pace or heart rate — green when you&#39;re on target, red when you&#39;re not.</li>
-      <li><strong>Instant state recognition:</strong> the whole screen color-codes your effort — yellow for active intervals, green for rest, white for warm-ups and cool-downs.</li>
-    </ul>
-    <p>The zone also reads from the marker&#39;s position, not color alone — so it works for color-blind runners too.</p>
-    <figure class="video" id="watch-video">
-      <video controls playsinline preload="none" poster="img/rp-voice-cues-poster.jpg" width="602" height="720">
-        <source src="img/rp-voice-cues.mp4" type="video/mp4">
-        <track kind="captions" src="img/rp-voice-cues.vtt" srclang="en" label="English" default>
-      </video>
-      <figcaption>An interval workout on the watch, 55&nbsp;seconds, with sound.</figcaption>
-    </figure>
-
-    <h3>Design for feel</h3>
-    <p>A big frustration with standard trackers is having to break your running form to look at your wrist. So I designed the experience around <strong>haptics</strong>, not just visuals — a distinct tap when a workout starts, when an interval changes, and when you hit a milestone. The result: you know where you are in the workout without looking down. Since November&nbsp;2026 the watch also speaks: <a class="lnk" href="runplan-voice.html">Voice Cues &rarr;</a></p>
-
-    <h3>Test on real runs</h3>
-    <p>The simulator only tells you whether the design fits the screen. To know the UX actually works for a runner, I tested everything on a real device, on actual runs — seeing the screens and feeling the haptics on a moving wrist was the only real test.</p>
-
-    <figure class="fig"><img src="img/rp-watch-test.jpg" alt="RunPlan running on two Apple Watches side by side on a run" loading="lazy"><figcaption>Testing on real runs — RunPlan on two Apple Watches at once, out on an actual run.</figcaption></figure>
-    <p><strong>Does it hold up?</strong> In the last 90&nbsp;days runners started 1,080 workouts on the watch and finished 904 of them, 84%.</p>
-  </section>
-
-  <section>
-    <h2>Talking to runners</h2>
-    <p>I talked to runners before and after launch — I gave early MVPs to beginners and casual runners to test the basic flow, and asked people how they train.</p>
-    <p>Most ran with no plan or structure — <em>"I just run when I have time."</em></p>
-    <p>Watching other runners showed me a problem I&#39;d have missed on my own. The first time someone opened the app, we asked for location and health access straight away — and I could see people hesitate. They hadn&#39;t seen any value yet, so why would they trust us with it? <strong>We changed the order:</strong> first we ask the goal — run for yourself, or train for a race — then let people build their first plan. We ask for location and health only after that, when tracking a run actually means something.</p>
-    <figure class="fig uniform"><img src="img/rp-onboarding.svg?v=2" alt="Onboarding before and after — value first, permissions in context" loading="lazy"><figcaption>Onboarding, before &amp; after. I moved value to the front — pick a goal on screen&nbsp;1, get a plan by screen&nbsp;2. Permissions move later, each asked in context. Before, runners hit setup and permission screens before anything useful.</figcaption></figure>
-    <p><strong>Where it stands now:</strong> of the 1,043 people who opened the app in the last 90&nbsp;days, 1,003 finished onboarding (96%) and 966 created a plan (93%).</p>
-    <p><strong>Since launch, runners write to us.</strong> The email address in Settings reaches me, and emails come in six languages. I answer each one and usually ask a question back. Their reports became bug fixes that were live within a week, and their requests shipped in November&nbsp;2026: a kilometers-or-miles setting, heart-rate zones set by hand, a watch-face complication. <a class="lnk" href="runplan-feedback.html">From a runner&#39;s email to a release &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2>How we ship — two people, AI-native</h2>
-    <p>My co-founder owns the algorithms and heavy logic. I own the product surface — research, UX/UI, the marketing site, App&nbsp;Store, analytics and QA — and I ship design changes straight into the code with AI (Claude&nbsp;Code, Gemini and ChatGPT, from the terminal). When iOS&nbsp;26 brought Liquid Glass, I redesigned the whole app to it in code.</p>
-    <p>We release about once a month and re-prioritize by impact, not a fixed roadmap — we simplified <strong>onboarding</strong> before polishing the activity view, because a smoother first run matters more than a nicer screen deep in the app. No handoff between design and code means two people ship like a bigger team.</p>
-    <p>Day to day it&#39;s a tight loop — <strong>idea &rarr; build in code &rarr; test on a real run &rarr; debug &rarr; repeat.</strong> At this size, debugging <em>is</em> part of the design work. What that looks like in practice: <a class="lnk" href="runplan-how-i-work.html">How I work &rarr;</a></p>
-    <figure class="fig uniform"><img src="img/rp-ship-flow.svg" alt="The ship loop — idea, build, test on a real run, debug, release, repeating about monthly" loading="lazy"><figcaption>A tight build&ndash;test&ndash;debug loop on real runs — and back around, about once a month.</figcaption></figure>
-  </section>
-
-  <section>
-    <h2>Live on the App Store &amp; growing</h2>
-    <p>RunPlan features structured plans ranging from 5K to a full marathon, as well as maintenance routines.</p>
-    <p>The app is growing organically: <strong>978 first-time installs in the last 90&nbsp;days, 5.5 times the 90&nbsp;days before</strong>, most of them from App&nbsp;Store search. Of the people who open the app, 93% create a plan.</p>
-    <p>The weak spot is the step onto the wrist: only 206 of the 966 plan creators, about one in five, started a workout on the watch. I found the cause in our analytics and reworked that hand-off. The fix shipped in November&nbsp;2026: <a class="lnk" href="runplan-watch.html">Four out of five never reach the watch &rarr;</a></p>
-    <p><a href="https://apps.apple.com/us/app/run-plan-train-track/id6743841245" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">View RunPlan on the App&nbsp;Store &#8599;</a></p>
-  </section>
-
-  <section>
-    <h2>What I learned</h2>
-    <ul>
-      <li><strong>A "simple" idea is rarely simple.</strong> "A calendar of runs" hid a surprisingly complex plan engine underneath.</li>
-      <li><strong>The hardest problems are invisible.</strong> Reliable watch&ndash;phone sync was more work than any screen — and it&#39;s what makes the app feel effortless.</li>
-      <li><strong>AI changed our slope.</strong> Shipping code with AI alongside design, two of us move well above our size.</li>
-      <li><strong>Built isn&#39;t adopted.</strong> The product was the easier half; getting it to runners is the next thing to crack.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>What&#39;s next</h2>
-    <p>Two of the three things on the roadmap have shipped since I first wrote this: <strong>new plan types</strong> and <strong>runner analytics and progress</strong>, with a race-time forecast. Voice Cues and the run on the Lock Screen shipped in late November&nbsp;2026. Still ahead: an engagement layer — <strong>streaks and a monthly-recap "stories" feature</strong> — to turn a plan into a habit people return to.</p>
   </section>
 
   <div class="cfoot">
